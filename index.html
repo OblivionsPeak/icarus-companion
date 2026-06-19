@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icarus Companion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🪐 Icarus Companion</h1>
+    <p class="tagline">Tech tree · resource calculator · mission prep · base planner</p>
+    <p class="version-line">Data version: <span id="version">…</span>
+      <span class="warn">— numbers are a starting point, verify against your in-game bench &amp; edit <code>data.js</code></span>
+    </p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="build">🛠 Tech &amp; Build Calculator</button>
+    <button class="tab" data-tab="missions">🎯 Mission Prep</button>
+    <button class="tab" data-tab="planner">🏠 Base / Farm Planner</button>
+  </nav>
+
+  <!-- ===================== TAB 1: TECH + CALCULATOR ===================== -->
+  <section class="panel active" data-panel="build">
+    <div class="two-col">
+      <div class="col">
+        <h2>Tech Tree</h2>
+        <p class="muted small">Grouped by tier. Click any node to add it to the build calculator →</p>
+        <div id="techtree"></div>
+      </div>
+
+      <div class="col sticky">
+        <h2>Build Calculator</h2>
+        <select id="calc-picker"></select>
+        <div id="calc-cart" class="cart"></div>
+        <button id="calc-clear" class="ghost-btn">Clear list</button>
+        <div id="calc-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 2: MISSIONS ===================== -->
+  <section class="panel" data-panel="missions">
+    <h2>Mission Prep</h2>
+    <p class="muted small">Tick the checklist as you prep — it's saved in your browser.</p>
+    <div id="missions" class="missions-grid"></div>
+  </section>
+
+  <!-- ===================== TAB 3: PLANNER ===================== -->
+  <section class="panel" data-panel="planner">
+    <h2>Base / Farm Planner</h2>
+    <p class="muted small">
+      Pick a palette item, then left-click cells to place it. Right-click a cell to erase.
+      Totals expand to raw materials automatically.
+    </p>
+    <div id="planner-palette" class="palette"></div>
+    <button id="planner-clear" class="ghost-btn">Clear grid</button>
+    <div class="planner-layout">
+      <div id="planner-grid" class="grid"></div>
+      <div id="planner-totals" class="totals"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Fan-made companion for Icarus (RocketWerkz). Not affiliated. All data editable in <code>data.js</code>.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
